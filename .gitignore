@@ -1,0 +1,20 @@
+# Archivos de IntelliJ
+.idea/
+*.iml
+out/
+
+# Archivos generados por Maven
+target/
+
+# Configuraciones y secretos locales
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

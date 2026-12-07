@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Cloud | Panel principal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="dashboard-page">
+
+    <header class="topbar">
+
+        <div class="brand-logo">
+            <div class="brand-symbol">A</div>
+            <span class="brand-name">ATM CLOUD</span>
+        </div>
+
+        <div class="topbar-actions">
+
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span>Cliente ATM Cloud</span>
+                </div>
+            </div>
+
+            <button class="btn btn-outline" id="btnCerrarSesion">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <h1 id="saludoUsuario">¡Bienvenido!</h1>
+            <p>¿Qué operación deseas realizar hoy?</p>
+        </section>
+
+        <section class="balance-card">
+
+            <div class="balance-label">Saldo disponible en tu cuenta</div>
+
+            <div class="balance-amount" id="saldoUsuario">
+                $0
+            </div>
+
+            <div class="balance-status">
+                <span class="status-dot"></span>
+                Cuenta activa
+            </div>
+
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <h2>Operaciones bancarias</h2>
+                <p>Selecciona una operación</p>
+            </div>
+
+            <div class="actions-grid">
+
+                <a href="/operaciones.html?tipo=retiro" class="action-card">
+                    <div class="action-icon">↓</div>
+                    <h3>Retirar dinero</h3>
+                    <p>Retira dinero de tu cuenta mediante el cajero.</p>
+                </a>
+
+                <a href="/operaciones.html?tipo=consignacion" class="action-card">
+                    <div class="action-icon">＋</div>
+                    <h3>Consignar dinero</h3>
+                    <p>Agrega dinero al saldo de tu cuenta.</p>
+                </a>
+
+                <a href="/operaciones.html?tipo=transferencia" class="action-card">
+                    <div class="action-icon">⇄</div>
+                    <h3>Transferir dinero</h3>
+                    <p>Envía dinero a otra cuenta de ATM Cloud.</p>
+                </a>
+
+                <a href="/historial.html" class="action-card">
+                    <div class="action-icon">↗</div>
+                    <h3>Historial de movimientos</h3>
+                    <p>Consulta tus operaciones y movimientos bancarios.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>ATM Cloud · Servicios bancarios digitales</span>
+            <span>Sesión protegida por tiempo de inactividad</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Cloud | Operaciones</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="dashboard-page">
+
+    <header class="topbar">
+
+        <div class="brand-logo">
+            <div class="brand-symbol">A</div>
+            <span class="brand-name">ATM CLOUD</span>
+        </div>
+
+        <div class="topbar-actions">
+
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span>Cliente ATM Cloud</span>
+                </div>
+            </div>
+
+            <button class="btn btn-outline" id="btnCerrarSesion">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="operations-container">
+
+        <div class="breadcrumb">
+            <a href="/dashboard.html">Panel principal</a>
+            / Operaciones
+        </div>
+
+        <section class="operation-heading">
+            <h1 id="tituloOperacion">Operación bancaria</h1>
+            <p id="descripcionOperacion">
+                Realiza tus operaciones bancarias de manera segura.
+            </p>
+        </section>
+
+        <section class="operation-card" id="formularioOperacion">
+
+            <p class="operation-description" id="textoAyuda">
+                Completa los datos para realizar tu operación.
+            </p>
+
+            <div id="mensajeError" class="alert operation-error"></div>
+
+            <form id="operationForm">
+
+                <div class="form-group" id="grupoDestino" style="display:none">
+                    <label class="form-label" for="documentoDestino">
+                        Documento del destinatario
+                    </label>
+
+                    <input
+                            class="form-input"
+                            type="text"
+                            id="documentoDestino"
+                            placeholder="Ingresa el documento del destinatario"
+                            autocomplete="off"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="valor">
+                        Valor de la operación (COP)
+                    </label>
+
+                    <input
+                            class="form-input"
+                            type="number"
+                            id="valor"
+                            placeholder="Ejemplo: 50000"
+                            min="1"
+                            step="1"
+                            required
+                    >
+
+                    <p class="form-help">
+                        Ingresa el valor en pesos colombianos, sin puntos ni comas.
+                    </p>
+                </div>
+
+                <div class="operation-actions">
+
+                    <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="btnOperar"
+                    >
+                        Confirmar operación
+                    </button>
+
+                    <a href="/dashboard.html" class="btn btn-outline">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="operation-result" id="resultadoOperacion">
+
+            <div class="result-icon">✓</div>
+
+            <h2>Operación exitosa</h2>
+
+            <p id="mensajeResultado">
+                Tu operación se ha realizado correctamente.
+            </p>
+
+            <div class="result-details">
+
+                <div class="result-row">
+                    <span>Tipo de operación</span>
+                    <strong id="resultadoTipo">-</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Valor</span>
+                    <strong id="resultadoValor">-</strong>
+                </div>
+
+                <div class="result-row" id="filaDestino" style="display:none">
+                    <span>Saldo del destinatario</span>
+                    <strong id="resultadoDestino">-</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Saldo disponible</span>
+                    <strong class="result-balance" id="resultadoSaldo">-</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Estado de la sesión</span>
+                    <strong>Cerrada correctamente</strong>
+                </div>
+
+            </div>
+
+            <button
+                    class="btn btn-primary btn-block"
+                    id="btnVolverInicio"
+            >
+                Volver al panel principal
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/operaciones.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Cloud | Historial de movimientos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="dashboard-page">
+
+    <header class="topbar">
+
+        <div class="brand-logo">
+            <div class="brand-symbol">A</div>
+            <span class="brand-name">ATM CLOUD</span>
+        </div>
+
+        <div class="topbar-actions">
+
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span>Cliente ATM Cloud</span>
+                </div>
+            </div>
+
+            <button class="btn btn-outline" id="btnCerrarSesion">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="history-container">
+
+        <div class="breadcrumb">
+            <a href="/dashboard.html">Panel principal</a>
+            / Historial de movimientos
+        </div>
+
+        <section class="history-heading">
+
+            <div>
+                <h1>Historial de movimientos</h1>
+                <p>Consulta las operaciones realizadas y las transferencias recibidas.</p>
+            </div>
+
+            <button class="btn btn-primary" id="btnActualizar">
+                Actualizar historial
+            </button>
+
+        </section>
+
+        <div id="mensajeError" class="alert history-error"></div>
+
+        <section class="history-summary">
+
+            <div class="history-summary-card">
+                <span>Total de movimientos</span>
+                <strong id="totalMovimientos">0</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Retiros realizados</span>
+                <strong id="totalRetiros">0</strong>
+            </div>
+
+            <div class="history-summary-card">
+                <span>Transferencias recibidas</span>
+                <strong id="totalRecibidas">0</strong>
+            </div>
+
+        </section>
+
+        <section class="history-toolbar">
+
+            <select class="history-filter" id="filtroTipo">
+                <option value="TODOS">Todos los movimientos</option>
+                <option value="RETIRO">Retiros</option>
+                <option value="CONSIGNACION">Consignaciones</option>
+                <option value="TRANSFERENCIA">Transferencias</option>
+            </select>
+
+        </section>
+
+        <div class="history-table-wrapper" id="tablaWrapper">
+
+            <div class="history-loading" id="cargando">
+                Consultando movimientos...
+            </div>
+
+            <table class="history-table" id="tablaHistorial" style="display:none">
+
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Operación</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Valor</th>
+                </tr>
+                </thead>
+
+                <tbody id="cuerpoHistorial"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="history-empty" id="historialVacio">
+            <strong>No hay movimientos para mostrar</strong>
+            <p>Cuando realices operaciones, aparecerán aquí.</p>
+        </div>
+
+        <footer class="dashboard-footer">
+            <span>ATM Cloud · Servicios bancarios digitales</span>
+            <span>Historial de operaciones de tu cuenta</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/historial.js"></script>
+
+</body>
+</html>
